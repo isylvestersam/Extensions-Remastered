@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .darkCard {
+        @apply bg-[#1F2535] text-white
+    }
+    .darkMode{
+        @apply bg-gradient-to-bl from-[#050A1E] from-10% via-[#101a3f] via-50% to-[#0A1640] to-90%
+    }
+    .lightMode{
+        @apply bg-gradient-to-bl from-[#ecf3fe] to-[#effbf9]
+    }
+}
+
+

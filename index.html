@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="output.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon-32x32.png" type="image/png">
+    <title>Extension</title>
+</head>
+<body class="body font-noto lightMode">
+    <div class="container mx-auto px-5pb-12">
+        <!-- Header Bar -->
+        <div class="headerBar bg-[#FCFDFF] shadow-md flex items-center justify-between mt-7 mb-10 px-5 py-3 rounded-xl">
+            <div>
+                <img src="images/logo.svg" alt="" class="darkLogo">
+                <img src="images/logolightmode.svg" alt="" class="hidden lightLogo">
+            </div>
+
+            <label class="bg-[#EEEEEE] px-3 py-3 rounded-2xl celestialBg">
+                <input type="checkbox" class="themeToggle hidden" checked>
+                <img src="images/icon-moon.svg" alt="moon" class=" toggleCelestials">
+                <img src="images/icon-sun.svg" alt="" class="hidden toggleCelestials">
+            </label>
+        </div>
+
+        <div class="flex flex-col items-center justify-center text-center gap-5 mb-9 md:flex-row md:justify-between">
+            <h3 class="Headtexts text-[#0F183F] text-3xl font-bold ">Extensions List</h3>
+            <div class="flex gap-4">
+                <input type="radio" id="filterAll" name="status" class="hidden filter filterAll peer/all">
+                <label for="filterAll" class="filterLabel px-5 py-2 bg-[#FBFEFF] rounded-full selected cursor-pointer hover:scale-90 transition-all duration-300 ease-in-out peer-checked/all:bg-[#C8221C]">All
+                </label>
+
+                <input type="radio" id="filterActive" name="status" class="peer/active hidden filter filterActive">
+                <label for="filterActive" class="filterLabel px-5 py-2 bg-[#FBFEFF] rounded-full cursor-pointer hover:scale-90 transition-all duration-300 ease-in-out peer-checked/active:bg-[#C8221C]">Active
+                </label>
+
+                <input id="filterInactive" type="radio" name="status" class="peer/inactive hidden filter filterInactive">
+                <label for="filterInactive" class="filterLabel px-5 py-2 bg-[#FBFEFF] rounded-full cursor-pointer hover:scale-90 transition-all duration-300 ease-in-out peer-checked/inactive:bg-[#C8221C]">Inactive
+                </label>
+            </div>
+        </div>
+
+        <!-- Cards active -->
+        <div class="flex flex-col gap-4 lg:grid lg:grid-cols-[repeat(auto-fill,minmax(400px,1fr))] lg:gap-4 lg:auto-rows-fr"> 
+
+            <!-- Devlens -->
+            <div class="cards active flex flex-col px-6 py-6 bg-[#FCFDFF]  rounded-2xl shadow-around gap-7 lg:gap-7 lg:h-full justify-between">
+                <div class="flex items-start gap-5">
+                    <div class="min-w-14">
+                        <img src="images/logo-devlens.svg" alt="" class="w-full">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="Headtexts text-[#0F183F] font-bold text-xl">Devlens</h3>
+                        <p class="texts text-[#4D5057] font-[350]">Quickly inspect page layouts and visualize element boundaries.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Remove button -->
+                    <button class="removeBtn hover:text-white hover:bg-[#C8221C] font-semibold px-4 py-[0.5rem] border rounded-full transition">
+                        Remove
+                    </button>
+
+                    <!-- Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer h-6">
+                        <input type="checkbox" class="sr-only peer activeToggle" checked>
+                        <!-- Track -->
+                        <div class="w-11 h-6 toggleBg bg-gray-300 rounded-full peer-checked:bg-[#C62414] transition-colors duration-300"></div>
+                        <!-- Knob -->
+                        <div class="absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full transition-transform duration-500 peer-checked:translate-x-5"></div>
+                    </label>
+                </div>
+
+            </div>
+
+            <!-- StyleSpy -->
+            <div class="cards active flex flex-col px-6 py-6 bg-[#FCFDFF]  rounded-2xl shadow-around gap-7 lg:gap-7 lg:h-full justify-between">
+                <div class="flex items-start gap-5">
+                    <div class="min-w-14">
+                        <img src="images/logo-style-spy.svg" alt="" class="w-full">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="Headtexts text-[#0F183F] font-bold text-xl">StyleSpy</h3>
+                        <p class="texts text-[#4D5057] font-[350]">Instantly analyze and copy CSS from any webpage element.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Remove button -->
+                    <button class="removeBtn hover:text-white hover:bg-[#C8221C]  font-semibold px-4 py-[0.5rem] border rounded-full  transition">
+                        Remove
+                    </button>
+
+                    <!-- Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer h-6">
+                        <input type="checkbox" class="sr-only peer activeToggle" checked>
+                        <!-- Track -->
+                        <div class="w-11 h-6 toggleBg bg-gray-300 rounded-full peer-checked:bg-[#C62414] transition-colors duration-300"></div>
+                        <!-- Knob -->
+                        <div class="absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full transition-transform duration-500 peer-checked:translate-x-5"></div>
+                    </label>
+                </div>
+            </div>
+
+
+            <!-- Speedboost -->
+            <div class="cards active flex flex-col px-6 py-6 bg-[#FCFDFF]  rounded-2xl shadow-around gap-7 lg:gap-7 lg:h-full justify-between">
+                <div class="flex items-start gap-5">
+                    <div class="min-w-14">
+                        <img src="images/logo-speed-boost.svg" alt="" class="w-full">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="Headtexts text-[#0F183F] font-bold text-xl">SpeedBoost</h3>
+                        <p class="texts text-[#4D5057] font-[350]">Optimizes browser resource usuage to accelerate page loading.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Remove button -->
+                    <button class="removeBtn hover:text-white hover:bg-[#C8221C]  font-semibold px-4 py-[0.5rem] border rounded-full  transition">
+                        Remove
+                    </button>
+
+                    <!-- Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer h-6">
+                        <input type="checkbox" class="sr-only peer activeToggle" checked>
+                        <!-- Track -->
+                        <div class="w-11 h-6 toggleBg bg-gray-300 rounded-full peer-checked:bg-[#C62414] transition-colors duration-300"></div>
+                        <!-- Knob -->
+                        <div class="absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full transition-transform duration-500 peer-checked:translate-x-5"></div>
+                    </label>
+                </div>
+            </div>
+
+
+            <!-- JSON WIzzard -->
+            <div class="cards active flex flex-col px-6 py-6 bg-[#FCFDFF]  rounded-2xl shadow-around gap-7 lg:gap-7 lg:h-full justify-between">
+                <div class="flex items-start gap-5">
+                    <div class="min-w-14">
+                        <img src="images/logo-json-wizard.svg" alt="" class="w-full">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="Headtexts text-[#0F183F] font-bold text-xl">JSONWizard</h3>
+                        <p class="texts text-[#4D5057] font-[350]">Formats, validated, and prettifies JSON responses in browser.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Remove button -->
+                    <button class="removeBtn hover:text-white hover:bg-[#C8221C]  font-semibold px-4 py-[0.5rem] border rounded-full  transition">
+                        Remove
+                    </button>
+
+                    <!-- Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer h-6">
+                        <input type="checkbox" class="sr-only peer activeToggle" checked>
+                        <!-- Track -->
+                        <div class="w-11 h-6 toggleBg bg-gray-300 rounded-full peer-checked:bg-[#C62414] transition-colors duration-300"></div>
+                        <!-- Knob -->
+                        <div class="absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full transition-transform duration-500 peer-checked:translate-x-5"></div>
+                    </label>
+                </div>
+            </div>
+
+
+            <!-- Tab Masterpro -->
+            <div class="cards active flex flex-col px-6 py-6 bg-[#FCFDFF]  rounded-2xl shadow-around gap-7 lg:gap-7 lg:h-full justify-between">
+                <div class="flex items-start gap-5">
+                    <div class="min-w-14">
+                        <img src="images/logo-tab-master-pro.svg" alt="" class="w-full">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="Headtexts text-[#0F183F] font-bold text-xl">TabMaster Pro</h3>
+                        <p class="texts text-[#4D5057] font-[350]">Organizes browser tabs into groups and sessions.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Remove button -->
+                    <button class="removeBtn hover:text-white hover:bg-[#C8221C]  font-semibold px-4 py-[0.5rem] border rounded-full  transition">
+                        Remove
+                    </button>
+
+                    <!-- Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer h-6">
+                        <input type="checkbox" class="sr-only peer activeToggle" checked>
+                        <!-- Track -->
+                        <div class="w-11 h-6 toggleBg bg-gray-300 rounded-full peer-checked:bg-[#C62414] transition-colors duration-300"></div>
+                        <!-- Knob -->
+                        <div class="absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full transition-transform duration-500 peer-checked:translate-x-5"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- ViewportBuddy -->
+            <div class="cards active flex flex-col px-6 py-6 bg-[#FCFDFF]  rounded-2xl shadow-around gap-7 lg:gap-7 lg:h-full justify-between">
+                <div class="flex items-start gap-5">
+                    <div class="min-w-14">
+                        <img src="images/logo-viewport-buddy.svg" alt="" class="w-full">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="Headtexts text-[#0F183F] font-bold text-xl">ViewportBuddy</h3>
+                        <p class="texts text-[#4D5057] font-[350]">Simulates various screen resolutions directly within the browser.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Remove button -->
+                    <button class="removeBtn hover:text-white hover:bg-[#C8221C]  font-semibold px-4 py-[0.5rem] border rounded-full  transition">
+                        Remove
+                    </button>
+
+                    <!-- Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer h-6">
+                        <input type="checkbox" class="sr-only peer activeToggle" checked>
+                        <!-- Track -->
+                        <div class="w-11 h-6 toggleBg bg-gray-300 rounded-full peer-checked:bg-[#C62414] transition-colors duration-300"></div>
+                        <!-- Knob -->
+                        <div class="absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full transition-transform duration-500 peer-checked:translate-x-5"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Markup Notes -->
+            <div class="cards active flex flex-col px-6 py-6 bg-[#FCFDFF]  rounded-2xl shadow-around gap-7 lg:gap-7 lg:h-full justify-between">
+                <div class="flex items-start gap-5">
+                    <div class="min-w-14">
+                        <img src="images/logo-markup-notes.svg" alt="" class="w-full">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="Headtexts text-[#0F183F] font-bold text-xl">Markup Notes</h3>
+                        <p class="texts text-[#4D5057] font-[350]">Enables annotaion and notes directly onto webpages for collaborative debugging.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Remove button -->
+                    <button class="removeBtn hover:text-white hover:bg-[#C8221C]  font-semibold px-4 py-[0.5rem] border rounded-full  transition">
+                        Remove
+                    </button>
+
+                    <!-- Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer h-6">
+                        <input type="checkbox" class="sr-only peer activeToggle" checked>
+                        <!-- Track -->
+                        <div class="w-11 h-6 toggleBg bg-gray-300 rounded-full peer-checked:bg-[#C62414] transition-colors duration-300"></div>
+                        <!-- Knob -->
+                        <div class="absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full transition-transform duration-500 peer-checked:translate-x-5"></div>
+                    </label>
+                </div>
+            </div>
+
+
+            <!-- GridGuides -->
+            <div class="cards active flex flex-col px-6 py-6 bg-[#FCFDFF]  rounded-2xl shadow-around gap-7 lg:gap-7 lg:h-full justify-between">
+                <div class="flex items-start gap-5">
+                    <div class="min-w-14">
+                        <img src="images/logo-grid-guides.svg" alt="" class="w-full">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="Headtexts text-[#0F183F] font-bold text-xl">GridGuides</h3>
+                        <p class="texts text-[#4D5057] font-[350]">Organizes browser tabs into groups and sessions.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Remove button -->
+                    <button class="removeBtn hover:text-white hover:bg-[#C8221C]  font-semibold px-4 py-[0.5rem] border rounded-full  transition">
+                        Remove
+                    </button>
+
+                    <!-- Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer h-6">
+                        <input type="checkbox" class="sr-only peer activeToggle" checked>
+                        <!-- Track -->
+                        <div class="w-11 h-6 toggleBg bg-gray-300 rounded-full peer-checked:bg-[#C62414] transition-colors duration-300"></div>
+                        <!-- Knob -->
+                        <div class="absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full transition-transform duration-500 peer-checked:translate-x-5"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pallete Picker -->
+            <div class="cards active flex flex-col px-6 py-6 bg-[#FCFDFF]  rounded-2xl shadow-around gap-7 lg:gap-7 lg:h-full justify-between">
+                <div class="flex items-start gap-5">
+                    <div class="min-w-14">
+                        <img src="images/logo-palette-picker.svg" alt="" class="w-full">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="Headtexts text-[#0F183F] font-bold text-xl">Palete Picker</h3>
+                        <p class="texts text-[#4D5057] font-[350]">Instantly extracts color palettes from any webpage.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Remove button -->
+                    <button class="removeBtn hover:text-white hover:bg-[#C8221C]  font-semibold px-4 py-[0.5rem] border rounded-full  transition">
+                        Remove
+                    </button>
+
+                    <!-- Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer h-6">
+                        <input type="checkbox" class="sr-only peer activeToggle" checked>
+                        <!-- Track -->
+                        <div class="w-11 h-6 toggleBg bg-gray-300 rounded-full peer-checked:bg-[#C62414] transition-colors duration-300"></div>
+                        <!-- Knob -->
+                        <div class="absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full transition-transform duration-500 peer-checked:translate-x-5"></div>
+                    </label>
+                </div>
+            </div>
+
+
+            <!-- LinkChecker -->
+            <div class="cards active flex flex-col px-6 py-6 bg-[#FCFDFF]  rounded-2xl shadow-around gap-7 lg:gap-7 lg:h-full justify-between">
+                <div class="flex items-start gap-5">
+                    <div class="min-w-14">
+                        <img src="images/logo-link-checker.svg" alt="" class="w-full">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="Headtexts text-[#0F183F] font-bold text-xl">LinkChecker</h3>
+                        <p class="texts text-[#4D5057] font-[350]">Scans and highlights broken links on any page.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Remove button -->
+                    <button class="removeBtn hover:text-white hover:bg-[#C8221C]  font-semibold px-4 py-[0.5rem] border rounded-full  transition">
+                        Remove
+                    </button>
+
+                    <!-- Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer h-6">
+                        <input type="checkbox" class="sr-only peer activeToggle" checked>
+                        <!-- Track -->
+                        <div class="w-11 h-6 toggleBg bg-gray-300 rounded-full peer-checked:bg-[#C62414] transition-colors duration-300"></div>
+                        <!-- Knob -->
+                        <div class="absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full transition-transform duration-500 peer-checked:translate-x-5"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- DOM Snapshot -->
+            <div class="cards active flex flex-col px-6 py-6 bg-[#FCFDFF]  rounded-2xl shadow-around gap-7 lg:gap-7 lg:h-full justify-between">
+                <div class="flex items-start gap-5">
+                    <div class="min-w-14">
+                        <img src="images/logo-dom-snapshot.svg" alt="" class="w-full">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="Headtexts text-[#0F183F] font-bold text-xl">DOM Snapshot</h3>
+                        <p class="texts text-[#4D5057] font-[350]">Capture and export DOM structures quickly</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Remove button -->
+                    <button class="removeBtn hover:text-white hover:bg-[#C8221C]  font-semibold px-4 py-[0.5rem] border rounded-full  transition">
+                        Remove
+                    </button>
+
+                    <!-- Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer h-6">
+                        <input type="checkbox" class="sr-only peer activeToggle" checked>
+                        <!-- Track -->
+                        <div class="w-11 h-6 toggleBg bg-gray-300 rounded-full peer-checked:bg-[#C62414] transition-colors duration-300"></div>
+                        <!-- Knob -->
+                        <div class="absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full transition-transform duration-500 peer-checked:translate-x-5"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- ConsolePlus -->
+            <div class="cards active flex flex-col px-6 py-6 bg-[#FCFDFF]  rounded-2xl shadow-around gap-7 lg:gap-7 lg:h-full justify-between">
+                <div class="flex items-start gap-5">
+                    <div class="min-w-14">
+                        <img src="images/logo-console-plus.svg" alt="" class="w-full">
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <h3 class="Headtexts text-[#0F183F] font-bold text-xl">ConsolePlus</h3>
+                        <p class="texts text-[#4D5057] font-[350]">Enhanced developer console with advanced filtering and logging</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <!-- Remove button -->
+                    <button class="removeBtn hover:text-white hover:bg-[#C8221C]  font-semibold px-4 py-[0.5rem] border rounded-full  transition">
+                        Remove
+                    </button>
+
+                    <!-- Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer h-6">
+                        <input type="checkbox" class="sr-only peer activeToggle" checked>
+                        <!-- Track -->
+                        <div class="w-11 h-6 toggleBg bg-gray-300 rounded-full peer-checked:bg-[#C62414] transition-colors duration-300"></div>
+                        <!-- Knob -->
+                        <div class="absolute top-[2px] left-[2px] w-5 h-5 bg-white rounded-full transition-transform duration-500 peer-checked:translate-x-5"></div>
+                    </label>
+                </div>
+            </div>
+
+
+
+        </div>
+
+        
+    </div>
+
+
+    <script src="app.js"></script>
+</body>
+</html>
